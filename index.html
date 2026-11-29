@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNAPDOWN - Download TikTok, IG, YT Tanpa Watermark</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0f0f1a;color:#fff;text-align:center;padding:15px}
+.logo{font-size:32px;font-weight:900;margin:15px 0}
+.logo span{color:#a855f7}
+.badge{display:inline-block;background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:15px}
+.card{background:#1a1a2e;border:1px solid #333;border-radius:20px;padding:20px;max-width:550px;margin:0 auto}
+input{width:100%;background:#000;border:2px solid #444;color:#fff;padding:15px;border-radius:12px;margin:10px 0;font-size:14px}
+.btn{width:100%;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:none;padding:16px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.6}
+.pill{display:inline-block;background:#2a2a3d;padding:8px 14px;border-radius:20px;font-size:12px;margin:5px;border:1px solid #444;cursor:pointer}
+#hasil{display:none;margin-top:15px;background:#111;padding:15px;border-radius:15px;text-align:left}
+#hasil img{width:100%;border-radius:12px}
+.dl{display:block;background:#22c55e;color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:10px}
+.dl2{display:block;background:#fff;color:#000;text-align:center;padding:14px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:8px}
+.small{font-size:12px;color:#aaa;margin-top:15px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="logo">SNAP<span>DOWN</span> 📥</div>
+<div class="badge">✅ BACKEND AKTIF - ISO NGUNDUH TENANAN</div>
+
+<div class="card">
+<h3>🔗 Paste Link Disini</h3>
+<input id="link" placeholder="Paste link TikTok / IG / YouTube / FB disini...">
+<button class="btn" id="tombol" onclick="download()">⬇️ DOWNLOAD NOW</button>
+
+<div style="margin-top:12px">
+<span class="pill" onclick="isi('https://www.tiktok.com/@tiktok/video/')">🎵 TikTok</span>
+<span class="pill" onclick="isi('https://www.instagram.com/reel/')">📸 Instagram</span>
+<span class="pill" onclick="isi('https://www.youtube.com/shorts/')">▶️ YouTube</span>
+<span class="pill" onclick="isi('https://www.facebook.com/reel/')">📘 Facebook</span>
+</div>
+
+<div id="hasil">
+<img id="thumb" src="">
+<h3 id="judul" style="margin:10px 0;font-size:15px"></h3>
+<p id="author" style="font-size:13px;color:#aaa"></p>
+<a id="dl1" class="dl" href="#" target="_blank">⬇️ DOWNLOAD VIDEO TANPA WATERMARK</a>
+<a id="dl2" class="dl2" href="#" target="_blank">🎵 DOWNLOAD MP3 / AUDIO</a>
+<p style="font-size:11px;color:#888;margin-top:8px">Nek video gak ke-download, pencet terus tahan link e > Save / Download</p>
+</div>
+
+<p id="status" style="margin-top:12px;font-size:13px;color:#facc15"></p>
+</div>
+
+<p class="small">© 2026 SNAPDOWN by ALEX_GDNG • Jombang<br>Gratis • Tanpa Watermark • Tanpa Login<br><a href="https://instagram.com/alexgdng" style="color:#a855f7">Instagram @alexgdng</a></p>
+
+<script>
+function isi(v){document.getElementById('link').value=v;document.getElementById('link').focus()}
+
+async function download(){
+  let link = document.getElementById('link').value.trim();
+  if(!link) return alert('Paste link sik mas!');
+  if(!link.startsWith('http')) return alert('Link e kudu lengkap, contoh https://...');
+
+  let btn = document.getElementById('tombol');
+  let status = document.getElementById('status');
+  btn.disabled = true;
+  btn.innerText = '⏳ LAGI PROSES...';
+  status.innerText = '⏳ Lagi nyambung neng server... tunggu 5 detik...';
+
+  try{
+    // API GRATIS TIKWM - KHUSUS TIKTOK PALING STABIL
+    if(link.includes('tiktok.com')){
+      let res = await fetch('https://www.tikwm.com/api/?url=' + encodeURIComponent(link));
+      let j = await res.json();
+      if(!j.data || !j.data.play) throw new Error('Video gak ketemu');
+      
+      document.getElementById('hasil').style.display='block';
+      document.getElementById('thumb').src = j.data.cover;
+      document.getElementById('judul').innerText = j.data.title || 'Video TikTok';
+      document.getElementById('author').innerText = '@' + (j.data.author?.unique_id || 'tiktok') + ' • ' + (j.data.author?.nickname || '');
+      document.getElementById('dl1').href = j.data.play;
+      document.getElementById('dl2').href = j.data.music;
+      status.innerText = '✅ VIDEO KETEMU! Pencet tombol ijo gawe download!';
+      status.style.color = '#22c55e';
+    } else {
+      // GAWE IG / YT / FB - BUKA LEWAT LAYANAN GRATIS
+      document.getElementById('hasil').style.display='block';
+      document.getElementById('thumb').src = 'https://i.pinimg.com/736x/8b/16/7a/8b167af653c2399dd93b952a48740620.jpg';
+      document.getElementById('judul').innerText = 'Link terdeteksi: ' + link.substring(0,60) + '...';
+      document.getElementById('author').innerText = 'Gawe IG/YT/FB, pencet tombol ngisor, langsung ke server download';
+      // SaveFrom / SnapSave alternatif
+      document.getElementById('dl1').href = 'https://en.savefrom.net/1-youtube-video-downloader-10/?url=' + encodeURIComponent(link);
+      document.getElementById('dl2').href = 'https://snapsave.app/?url=' + encodeURIComponent(link);
+      status.innerText = '✅ Link ketemu! Pencet tombol ijo, lanjut neng server download!';
+      status.style.color = '#22c55e';
+    }
+  } catch(e){
+    status.innerText = '❌ Gagal: ' + e.message + ' | Coba link liyane / video e private?';
+    status.style.color = '#ef4444';
+    alert('Gagal mas, coba link TikTok sing public (dudu private) / coba lagi 5 detik!');
+  }
+
+  btn.disabled = false;
+  btn.innerText = '⬇️ DOWNLOAD NOW';
+}
+</script>
+</body>
+</html>
